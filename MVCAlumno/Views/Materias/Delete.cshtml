@@ -1,0 +1,44 @@
+﻿@model MVCAlumno.Models.Materia
+
+@{
+    ViewData["Title"] = "Eliminar Materia";
+}
+
+<div class="container" style="max-width: 600px; margin: 3rem auto;">
+    <div class="card" style="text-align: center; border-color: rgba(255, 68, 68, 0.3);">
+        <div class="card-content" style="padding: 2rem;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 60px; color: #ff8888; margin-bottom: 1rem;"></i>
+            <h1 style="color: #ff8888;">¿Eliminar Materia?</h1>
+            <p style="margin: 1rem 0; color: #b0b0c0;">
+                ¿Estás seguro de que deseas eliminar la materia<br />
+                <strong style="color: #e2b6ff; font-size: 1.2rem;">"@Model.Nombre"</strong>?
+            </p>
+
+            @if (Model.AlumnoMaterias != null && Model.AlumnoMaterias.Any())
+            {
+                <div style="background: rgba(255, 68, 68, 0.15); border-radius: 12px; padding: 0.8rem; margin: 1rem 0;">
+                    <i class="fas fa-users" style="color: #ff8888;"></i>
+                    <span style="color: #ff8888;">Advertencia: @Model.AlumnoMaterias.Count alumno(s) están inscritos en esta materia</span>
+                </div>
+            }
+
+            <div style="background: rgba(26, 11, 46, 0.4); border-radius: 16px; padding: 1rem; margin: 1.5rem 0; text-align: left;">
+                <p><i class="fas fa-hashtag"></i> <strong>ID:</strong> @Model.Id</p>
+                <p><i class="fas fa-book"></i> <strong>Nombre:</strong> @Model.Nombre</p>
+                <p><i class="fas fa-gem"></i> <strong>Créditos:</strong> @Model.Creditos</p>
+            </div>
+
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="Id" />
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <button type="submit" class="btn" style="background: linear-gradient(135deg, #ff4444, #cc0000);">
+                        <i class="fas fa-trash"></i> Sí, eliminar
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

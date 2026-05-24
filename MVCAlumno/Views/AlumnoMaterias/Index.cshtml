@@ -1,0 +1,44 @@
+﻿@model IEnumerable<MVCAlumno.Models.AlumnoMateria>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Asignaciones</h1>
+
+<p>
+    @if (User.IsInRole("Profesor") || User.IsInRole("Administrador"))
+    {
+        <a asp-action="Create" class="btn">Crear Nueva Asignación</a>
+    }
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Alumno)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Materia)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Alumno.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Materia.Id)
+            </td>
+            <td>
+                @Html.ActionLink("Editar", "Edit", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Detalles", "Details", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Eliminar", "Delete", new { /* id=item.PrimaryKey */ })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

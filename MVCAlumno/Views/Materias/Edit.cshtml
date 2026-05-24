@@ -1,0 +1,54 @@
+﻿@model MVCAlumno.Models.Materia
+
+@{
+    ViewData["Title"] = "Editar Materia";
+}
+
+<div class="container" style="max-width: 600px; margin: 2rem auto;">
+    <div style="margin-bottom: 1.5rem;">
+        <a asp-action="Index" class="btn btn-secondary" style="padding: 0.5rem 1rem;">
+            <i class="fas fa-arrow-left"></i> Volver a Materias
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="card-content" style="padding: 2rem;">
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <i class="fas fa-edit" style="font-size: 48px; color: #c9a03d;"></i>
+                <h1 style="margin-top: 0.5rem;">Editar Materia</h1>
+                <p style="color: #b0b0c0;">Actualiza los datos de esta materia</p>
+            </div>
+
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="form-group">
+                    <label asp-for="Nombre"><i class="fas fa-book"></i> Nombre de la Materia</label>
+                    <input asp-for="Nombre" class="form-control" required />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Creditos"><i class="fas fa-gem"></i> Créditos</label>
+                    <input asp-for="Creditos" type="number" min="1" max="12" class="form-control" required />
+                    <span asp-validation-for="Creditos" class="text-danger"></span>
+                </div>
+
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+                    <button type="submit" class="btn">
+                        <i class="fas fa-save"></i> Guardar Cambios
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

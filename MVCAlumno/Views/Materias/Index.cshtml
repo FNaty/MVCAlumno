@@ -1,0 +1,164 @@
+﻿@model IEnumerable<MVCAlumno.Models.Materia>
+
+@{
+    ViewData["Title"] = "Materias - Academia Arcadia";
+}
+
+<div class="container">
+    <!-- Encabezado -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+            <h1 style="margin-bottom: 0.5rem;">
+                <i class="fas fa-book-open" style="color: #e2b6ff;"></i>
+                Catálogo de Materias
+            </h1>
+            <p style="color: #b0b0c0; font-size: 0.9rem;">
+                <i class="fas fa-star-of-life" style="color: #c9a03d; font-size: 0.7rem;"></i>
+                Los conocimientos que forjan a los soñadores
+                <i class="fas fa-star-of-life" style="color: #c9a03d; font-size: 0.7rem;"></i>
+            </p>
+        </div>
+
+        @if (User.IsInRole("Profesor") || User.IsInRole("Administrador"))
+        {
+            <a asp-action="Create" class="btn" style="display: inline-flex; align-items: center; gap: 8px;">
+                <i class="fas fa-plus-circle"></i> Nueva Materia
+            </a>
+        }
+    </div>
+
+    <!-- Tarjetas de estadísticas -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+        <div class="alumno-card" style="text-align: center;">
+            <i class="fas fa-book" style="font-size: 32px; color: #c9a03d;"></i>
+            <div class="alumno-nombre">Total Materias</div>
+            <div class="alumno-detalle">@Model.Count() materias disponibles</div>
+        </div>
+        <div class="alumno-card" style="text-align: center;">
+            <i class="fas fa-star" style="font-size: 32px; color: #c9a03d;"></i>
+            <div class="alumno-nombre">Créditos Totales</div>
+            <div class="alumno-detalle">
+                @{
+                    var creditosTotales = Model.Sum(m => m.Creditos);
+                }
+                @creditosTotales créditos acumulados
+            </div>
+        </div>
+        <div class="alumno-card" style="text-align: center;">
+            <i class="fas fa-chart-simple" style="font-size: 32px; color: #c9a03d;"></i>
+            <div class="alumno-nombre">Crédito Promedio</div>
+            <div class="alumno-detalle">
+                @{
+                    var promedioCreditos = Model.Any() ? Model.Average(m => m.Creditos).ToString("F1") : "0";
+                }
+                @promedioCreditos créditos por materia
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de materias rediseñada -->
+    <div class="table-responsive">
+        <table class="tabla-materias" style="width: 100%;">
+            <thead>
+                <tr>
+                    <th><i class="fas fa-hashtag"></i> ID</th>
+                    <th><i class="fas fa-graduation-cap"></i> Nombre de la Materia</th>
+                    <th><i class="fas fa-gem"></i> Créditos</th>
+                    <th><i class="fas fa-cogs"></i> Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td style="color: #c9a03d; font-weight: bold;">#@item.Id</td>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-scroll" style="color: #e2b6ff; font-size: 1.2rem;"></i>
+                                @item.Nombre
+                            </div>
+                        </td>
+                        <td>
+                            <span style="background: rgba(201, 160, 61, 0.2); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: bold;">
+                                <i class="fas fa-star" style="font-size: 0.7rem;"></i> @item.Creditos créditos
+                            </span>
+                        </td>
+                        <td>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                @if (User.IsInRole("Profesor") || User.IsInRole("Administrador"))
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn-sm" style="background: rgba(201, 160, 61, 0.2); padding: 6px 12px; border-radius: 20px; text-decoration: none; color: #c9a03d; font-size: 0.8rem;">
+                                        <i class="fas fa-edit"></i> Editar
+                                    </a>
+                                }
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn-sm" style="background: rgba(226, 182, 255, 0.2); padding: 6px 12px; border-radius: 20px; text-decoration: none; color: #e2b6ff; font-size: 0.8rem;">
+                                    <i class="fas fa-info-circle"></i> Detalles
+                                </a>
+                                @if (User.IsInRole("Administrador"))
+                                {
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn-sm" style="background: rgba(255, 68, 68, 0.2); padding: 6px 12px; border-radius: 20px; text-decoration: none; color: #ff8888; font-size: 0.8rem;">
+                                        <i class="fas fa-trash"></i> Eliminar
+                                    </a>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Mensaje si no hay materias -->
+    @if (!Model.Any())
+    {
+        <div style="text-align: center; padding: 3rem; background: rgba(26, 11, 46, 0.4); border-radius: 24px; margin-top: 2rem;">
+            <i class="fas fa-dream" style="font-size: 48px; color: #c9a03d; opacity: 0.5;"></i>
+            <p style="margin-top: 1rem; color: #b0b0c0;">No hay materias registradas aún.</p>
+            <a asp-action="Create" class="btn" style="margin-top: 1rem;">Crear primera materia</a>
+        </div>
+    }
+</div>
+
+<style>
+    .tabla-materias {
+        width: 100%;
+        border-collapse: collapse;
+        background: rgba(15, 10, 25, 0.6);
+        backdrop-filter: blur(8px);
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+        .tabla-materias th {
+            background: linear-gradient(135deg, #1a0b2e, #0a0512);
+            color: #e2b6ff;
+            padding: 16px 12px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #c9a03d;
+        }
+
+        .tabla-materias td {
+            padding: 14px 12px;
+            border-bottom: 1px solid rgba(201, 160, 61, 0.15);
+            color: #e0e0f0;
+            font-size: 0.9rem;
+        }
+
+        .tabla-materias tr:hover td {
+            background: rgba(201, 160, 61, 0.08);
+        }
+
+    .btn-sm {
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+        .btn-sm:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+</style>

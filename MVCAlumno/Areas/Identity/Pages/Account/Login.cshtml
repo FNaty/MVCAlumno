@@ -1,0 +1,404 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Academia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0f 0%, #120a1a 50%, #0a0512 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+            /* Efecto de estrellas */
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-image: radial-gradient(2px 2px at 20px 30px, #fff, rgba(0,0,0,0)), radial-gradient(1px 1px at 60px 90px, #c9a03d, rgba(0,0,0,0)), radial-gradient(3px 3px at 120px 50px, #e2b6ff, rgba(0,0,0,0)), radial-gradient(1.5px 1.5px at 200px 150px, #fff, rgba(0,0,0,0));
+                background-repeat: no-repeat;
+                background-size: 250px 250px, 300px 300px, 200px 200px, 280px 280px;
+                opacity: 0.4;
+                pointer-events: none;
+                animation: twinkle 4s ease-in-out infinite;
+            },
+        }
+
+        .login-container {
+            max-width: 450px;
+            width: 90%;
+            background: rgba(26, 11, 46, 0.6);
+            backdrop-filter: blur(15px);
+            border-radius: 32px;
+            padding: 2.5rem;
+            border: 1px solid rgba(201, 160, 61, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(226, 182, 255, 0.1);
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+            .login-container:hover {
+                transform: translateY(-5px);
+                border-color: rgba(226, 182, 255, 0.6);
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 40px rgba(226, 182, 255, 0.2);
+            }
+
+        .dream-icon {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+            .dream-icon i {
+                font-size: 65px;
+                color: #e2b6ff;
+                text-shadow: 0 0 20px rgba(226, 182, 255, 0.5);
+                animation: float 3s ease-in-out infinite;
+            }
+
+        h1 {
+            text-align: center;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #ffffff 0%, #e2b6ff 40%, #c9a03d 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #b0b0c0;
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+            .input-group i {
+                position: absolute;
+                left: 15px;
+                color: #c9a03d;
+                font-size: 1rem;
+                z-index: 2;
+            }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px 14px 45px;
+            background: rgba(10, 10, 20, 0.8);
+            border: 1px solid rgba(201, 160, 61, 0.4);
+            border-radius: 16px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+            .form-control:focus {
+                outline: none;
+                border-color: #e2b6ff;
+                box-shadow: 0 0 15px rgba(226, 182, 255, 0.3);
+                background: rgba(10, 10, 20, 0.95);
+            }
+
+            .form-control::placeholder {
+                color: #6a6a8a;
+                font-size: 0.85rem;
+            }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #e2b6ff;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+            .checkbox input {
+                width: 18px;
+                height: 18px;
+                cursor: pointer;
+                accent-color: #c9a03d;
+            }
+
+            .checkbox label {
+                margin: 0;
+                cursor: pointer;
+                color: #b0b0c0;
+                font-size: 0.85rem;
+            }
+
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, #c9a03d, #b8860b);
+            color: #0a0a0f;
+            border: none;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+            .btn-login:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(201, 160, 61, 0.5);
+                background: linear-gradient(135deg, #e2b6ff, #c9a03d);
+            }
+
+        .links {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+            .links a {
+                color: #e2b6ff;
+                text-decoration: none;
+                font-size: 0.8rem;
+                transition: color 0.3s;
+                display: inline-block;
+                margin: 0.3rem 0;
+            }
+
+                .links a:hover {
+                    color: #c9a03d;
+                    text-decoration: underline;
+                }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1.5rem 0;
+            color: #6a6a8a;
+            font-size: 0.75rem;
+        }
+
+            .divider::before,
+            .divider::after {
+                content: '';
+                flex: 1;
+                border-bottom: 1px solid rgba(201, 160, 61, 0.3);
+            }
+
+            .divider::before {
+                margin-right: 1rem;
+            }
+
+            .divider::after {
+                margin-left: 1rem;
+            }
+
+        .external-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn-external {
+            background: rgba(26, 11, 46, 0.8);
+            border: 1px solid rgba(201, 160, 61, 0.4);
+            padding: 10px 20px;
+            border-radius: 40px;
+            color: #e2b6ff;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .btn-external:hover {
+                background: rgba(201, 160, 61, 0.2);
+                border-color: #c9a03d;
+                transform: translateY(-2px);
+            }
+
+        .text-danger {
+            color: #ff8888;
+            font-size: 0.75rem;
+            margin-top: 0.3rem;
+            display: block;
+        }
+
+        .validation-summary {
+            background: rgba(255, 68, 68, 0.15);
+            border-left: 3px solid #ff4444;
+            padding: 0.8rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        /* Animación de entrada */
+        .login-container {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Responsive */
+        @@media (max-width: 480px) {
+            .login-container {
+                padding: 1.8rem;
+                margin: 1rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .dream-icon i {
+                font-size: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="dream-icon">
+            <i class="fas fa-moon"></i>
+        </div>
+
+        <h1>Academia</h1>
+        <p class="subtitle">Inicia sesión para continuar tu viaje como Soñador</p>
+
+        <form id="account" method="post">
+            <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert">
+                <span><i class="fas fa-exclamation-circle"></i> Por favor corrige los siguientes errores:</span>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Correo Electrónico</label>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input asp-for="Input.Email" class="form-control"
+                           autocomplete="username"
+                           placeholder="usuario@arcadia.edu"
+                           aria-required="true" />
+                </div>
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> Contraseña</label>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input asp-for="Input.Password" class="form-control"
+                           type="password"
+                           autocomplete="current-password"
+                           placeholder="••••••••"
+                           aria-required="true" />
+                </div>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="checkbox">
+                <input class="form-check-input" asp-for="Input.RememberMe" />
+                <label asp-for="Input.RememberMe">
+                    Mantener mi sesión abierta
+                </label>
+            </div>
+
+            <button id="login-submit" type="submit" class="btn-login">
+                <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+            </button>
+
+            <div class="links">
+                <a id="forgot-password" asp-page="./ForgotPassword">
+                    <i class="fas fa-question-circle"></i> ¿Olvidaste tu contraseña?
+                </a>
+                <br />
+                <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">
+                    <i class="fas fa-user-plus"></i> ¿No tienes cuenta? Regístrate aquí
+                </a>
+                <br />
+                <a id="resend-confirmation" asp-page="./ResendEmailConfirmation">
+                    <i class="fas fa-envelope"></i> Reenviar confirmación de correo
+                </a>
+            </div>
+
+            @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+            {
+                <div class="divider">o continúa con</div>
+
+                <div class="external-buttons">
+                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
+                        @foreach (var provider in Model.ExternalLogins!)
+                        {
+                            <button type="submit" class="btn-external" name="provider" value="@provider.Name"
+                                    title="Iniciar sesión con @provider.DisplayName">
+                                <i class="fab fa-@provider.Name.ToLower()"></i> @provider.DisplayName
+                            </button>
+                        }
+                    </form>
+                </div>
+            }
+        </form>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        // Efecto de partículas al hacer click (opcional)
+        document.querySelector('.btn-login')?.addEventListener('click', function(e) {
+            // Pequeño efecto visual
+            console.log('Iniciando sesión en Academia...');
+        });
+
+        // Mensaje de bienvenida en consola
+        console.log("%cBienvenido a la Academia", "color: #e2b6ff; font-size: 14px; font-weight: bold;");
+        console.log("%c“conocimiento eterno”", "color: #c9a03d; font-size: 12px;");
+    </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MVCAlumno</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <h1>MVCAlumno</h1>
+                <p>Gestión Académica</p>
+            </div>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a asp-controller="Home" asp-action="Index">Inicio</a></li>
+                    <li><a asp-controller="Materias" asp-action="Index">Materias</a></li>
+                    <li><a asp-controller="Alumnos" asp-action="Index">Alumnos</a></li>
+                </ul>
+            </nav>
+
+            <div class="auth-actions">
+                @if (User?.Identity?.IsAuthenticated ?? false)
+                {
+                    <div style="display:flex; align-items:center; gap:0.75rem;">
+                        <i class="fas fa-user-circle" style="color: #e2b6ff; font-size:1.2rem;"></i>
+                        <div style="display:flex; flex-direction:column; gap:2px;">
+                            <span style="color:#c9a03d; font-weight:600;">@User.Identity.Name</span>
+                            @if (User.IsInRole("Administrador"))
+                            {
+                                <small style="background:#c9a03d;color:#0a0a0f;padding:2px 8px;border-radius:12px;font-size:0.7rem;">Admin</small>
+                            }
+                            else if (User.IsInRole("Profesor"))
+                            {
+                                <small style="background:#e2b6ff;color:#0a0a0f;padding:2px 8px;border-radius:12px;font-size:0.7rem;">Profesor</small>
+                            }
+                            else
+                            {
+                                <small style="background:#1a0b2e;color:#e2b6ff;padding:2px 8px;border-radius:12px;font-size:0.7rem;">Alumno</small>
+                            }
+                        </div>
+                        <form asp-area="Identity" asp-page="/Account/Logout" method="post" style="margin-left:8px;">
+                            <button class="btn btn-secondary" type="submit">Salir</button>
+                        </form>
+                    </div>
+                }
+                else
+                {
+                    <div style="display:flex; gap:0.5rem; align-items:center;">
+                        <a class="btn" asp-area="Identity" asp-page="/Account/Login">Iniciar sesión</a>
+                        <a class="btn btn-secondary" asp-area="Identity" asp-page="/Account/Register">Registrarse</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer>
+        <hr />
+        <p>&copy; @DateTime.Now.Year - MVCAlumno</p>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
